@@ -118,10 +118,10 @@ Darwin powers the **PMF Acceleration Engine** — an AI Product Copilot that sho
 │   │         LAYER 2: NITROSTACK MCP SERVER (TypeScript) ⬜ TO BUILD     │    │
 │   │                                                                     │    │
 │   │   @Tools (call Darwin API):                                        │    │
-│   │   • get_signals        → GET /api/signals/                         │    │
-│   │   • get_ux_issues      → GET /api/ux-issues/                       │    │
-│   │   • approve_fix        → POST /api/ux-issues/{id}/approve          │    │
-│   │   • trigger_darwin     → POST /api/darwin/run                      │    │
+│   │   • darwin_ears         → GET /api/signals/                         │    │
+│   │   • darwin_brain        → GET /api/ux-issues/                       │    │
+│   │   • darwin_thumbs       → POST /api/ux-issues/{id}/approve          │    │
+│   │   • darwin_eye     → POST /api/darwin/run                      │    │
 │   │                                                                     │    │
 │   │   @Widgets:                                                         │    │
 │   │   • signals-dashboard  • decision-center  • pr-viewer              │    │

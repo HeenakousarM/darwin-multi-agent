@@ -82,10 +82,10 @@ Darwin Flow:       PostHog → Watcher → Analyst → Approve → Engineer → 
 │  Status: ✅ COMPLETE                   Status: ⬜ TO BUILD                   │
 │                                                                              │
 │  /src/agents                           /src/tools (calls Darwin API)         │
-│    ├── watcher.py ✅                     ├── get_signals.ts                  │
-│    ├── analyst.py ✅                     ├── get_ux_issues.ts                │
-│    └── engineer.py ✅                    ├── approve_fix.ts                  │
-│                                          └── trigger_darwin.ts               │
+│    ├── watcher.py ✅                     ├── darwin_ears.ts                  │
+│    ├── analyst.py ✅                     ├── darwin_brain.ts                │
+│    └── engineer.py ✅                    ├── darwin_thumbs.ts                  │
+│                                          └── darwin_eye.ts               │
 │  /api (NEW - REST API) ✅                                                    │
 │    ├── main.py                         /src/widgets                          │
 │    ├── middleware/auth.py                ├── signals-dashboard/              │

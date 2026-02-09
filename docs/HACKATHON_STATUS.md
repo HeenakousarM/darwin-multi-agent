@@ -177,13 +177,13 @@ Based on [NitroStack Documentation](https://docs.nitrostack.ai/) and the [test-a
 
 Tools will call Darwin REST API instead of MongoDB directly:
 
-- [ ] **`get_signals`** - `GET /api/signals/`
-- [ ] **`get_ux_issues`** - `GET /api/ux-issues/`
-- [ ] **`approve_fix`** - `POST /api/ux-issues/{id}/approve`
-- [ ] **`reject_fix`** - `POST /api/ux-issues/{id}/reject`
-- [ ] **`get_pull_requests`** - `GET /api/pull-requests/`
-- [ ] **`trigger_darwin`** - `POST /api/darwin/run`
-- [ ] **`get_stats`** - `GET /api/stats/`
+- [ ] **`darwin_ears`** - `GET /api/signals/`
+- [ ] **`darwin_brain`** - `GET /api/ux-issues/`
+- [ ] **`darwin_thumbs`** - `POST /api/ux-issues/{id}/approve`
+- [ ] **`darwin_thumbs_down`** - `POST /api/ux-issues/{id}/reject`
+- [ ] **`darwin_muscle`** - `GET /api/pull-requests/`
+- [ ] **`darwin_eye`** - `POST /api/darwin/run`
+- [ ] **`darwin_dna`** - `GET /api/stats/`
 
 ### Phase 3: Widget Development (2-3 hours) ⬜
 
@@ -197,7 +197,7 @@ Tools will call Darwin REST API instead of MongoDB directly:
   - Issue details panel
   - BEFORE/AFTER code diff
   - Approve/Reject buttons
-  - `callTool('approve_fix')` on approval
+  - `callTool('darwin_thumbs')` on approval
 
 - [ ] **`pr-viewer`** widget
   - PR status (open/merged/closed)
@@ -287,9 +287,9 @@ Tools will call Darwin REST API instead of MongoDB directly:
 │   ┌─────────────────────────────────────────┐                   │
 │   │  darwin-acceleration-engine (NitroStack) │  ◄── TO BUILD    │
 │   │                                          │                   │
-│   │  @Tool('get_signals')    → API call     │                   │
-│   │  @Tool('get_ux_issues')  → API call     │                   │
-│   │  @Tool('approve_fix')    → API call     │                   │
+│   │  @Tool('darwin_ears')    → API call     │                   │
+│   │  @Tool('darwin_brain')   → API call     │                   │
+│   │  @Tool('darwin_thumbs')  → API call     │                   │
 │   │                                          │                   │
 │   │  @Widget('signals-dashboard')            │                   │
 │   │  @Widget('decision-center')              │                   │
