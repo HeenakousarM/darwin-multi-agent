@@ -456,7 +456,7 @@ import { Tool } from '@anthropic-ai/mcp';
 import { darwinClient } from '../api/darwin-client';
 
 export const getSignalsTool = new Tool({
-  name: 'get_signals',
+  name: 'darwin_ears',
   description: 'Fetch UX friction signals from Darwin database',
   
   parameters: {

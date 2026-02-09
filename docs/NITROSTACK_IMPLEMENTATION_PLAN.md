@@ -99,11 +99,11 @@ darwin-acceleration-engine/
 ├── src/
 │   ├── index.ts                 # Main entry point
 │   ├── tools/                   # @Tool definitions
-│   │   ├── signals.ts           # get_signals tool
-│   │   ├── ux-issues.ts         # get_ux_issues tool
-│   │   ├── approve-fix.ts       # approve_fix tool
-│   │   ├── pull-requests.ts     # get_pull_requests tool
-│   │   └── trigger-darwin.ts    # trigger_darwin tool
+│   │   ├── signals.ts           # darwin_ears tool
+│   │   ├── ux-issues.ts         # darwin_brain tool
+│   │   ├── approve-fix.ts       # darwin_thumbs tool
+│   │   ├── pull-requests.ts     # darwin_muscle tool
+│   │   └── trigger-darwin.ts    # darwin_eye tool
 │   ├── widgets/                 # @Widget components
 │   │   ├── signals-dashboard/
 │   │   │   ├── SignalsDashboard.tsx
@@ -221,7 +221,7 @@ export default defineConfig({
 
 ### Feature 1: @Tool Decorators (5 Tools)
 
-#### Tool 1: `get_signals`
+#### Tool 1: `darwin_ears`
 
 ```typescript
 // src/tools/signals.ts
@@ -235,7 +235,7 @@ const SignalsInputSchema = z.object({
 });
 
 @Tool({
-  name: 'get_signals',
+  name: 'darwin_ears',
   description: `
     Fetch UX friction signals detected by Darwin from PostHog analytics.
     
@@ -270,7 +270,7 @@ export async function getSignals(input: z.infer<typeof SignalsInputSchema>) {
 }
 ```
 
-#### Tool 2: `get_ux_issues`
+#### Tool 2: `darwin_brain`
 
 ```typescript
 // src/tools/ux-issues.ts
@@ -284,7 +284,7 @@ const UxIssuesInputSchema = z.object({
 });
 
 @Tool({
-  name: 'get_ux_issues',
+  name: 'darwin_brain',
   description: `
     Fetch diagnosed UX issues with recommended code fixes.
     
@@ -319,7 +319,7 @@ export async function getUxIssues(input: z.infer<typeof UxIssuesInputSchema>) {
 }
 ```
 
-#### Tool 3: `approve_fix`
+#### Tool 3: `darwin_thumbs`
 
 ```typescript
 // src/tools/approve-fix.ts
@@ -333,7 +333,7 @@ const ApproveFixInputSchema = z.object({
 });
 
 @Tool({
-  name: 'approve_fix',
+  name: 'darwin_thumbs',
   description: `
     Approve a diagnosed UX issue for PR creation.
     
@@ -384,7 +384,7 @@ export async function approveFix(input: z.infer<typeof ApproveFixInputSchema>) {
 }
 ```
 
-#### Tool 4: `get_pull_requests`
+#### Tool 4: `darwin_muscle`
 
 ```typescript
 // src/tools/pull-requests.ts
@@ -398,7 +398,7 @@ const PullRequestsInputSchema = z.object({
 });
 
 @Tool({
-  name: 'get_pull_requests',
+  name: 'darwin_muscle',
   description: `
     Fetch Pull Requests created by Darwin.
     
@@ -433,7 +433,7 @@ export async function getPullRequests(input: z.infer<typeof PullRequestsInputSch
 }
 ```
 
-#### Tool 5: `trigger_darwin`
+#### Tool 5: `darwin_eye`
 
 ```typescript
 // src/tools/trigger-darwin.ts
@@ -451,7 +451,7 @@ const TriggerDarwinInputSchema = z.object({
 });
 
 @Tool({
-  name: 'trigger_darwin',
+  name: 'darwin_eye',
   description: `
     Trigger the Darwin multi-agent pipeline.
     
@@ -1013,7 +1013,7 @@ export function SignalsDashboard({ signals, total, summary }: SignalsDashboardPr
     setLoading(true);
     setError(null);
     try {
-      const result = await callTool('get_ux_issues', { 
+      const result = await callTool('darwin_brain', { 
         status: 'all',
         limit: 5,
       });
@@ -1339,7 +1339,7 @@ export function DecisionCenter({ issues, total, pending_review }: DecisionCenter
     setError(null);
     
     try {
-      const result = await callTool('approve_fix', {
+      const result = await callTool('darwin_thumbs', {
         issue_id: currentIssue._id,
         create_pr_immediately: createPrNow,
       });

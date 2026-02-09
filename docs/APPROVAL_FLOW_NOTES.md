@@ -61,16 +61,16 @@ query = {"status": "approved"}  # Only human-approved issues
 
 **File:** `darwin-acceleration-engine/src/tools/approve-fix.ts`
 
-**The `approve_fix` tool will:**
+**The `darwin_thumbs` tool will:**
 1. Find issue by ID in MongoDB
 2. Validate status is `"pending_approval"`
 3. Update status to `"approved"`
 4. Optionally trigger Engineer agent
 
 ```typescript
-// NitroStack approve_fix tool
+// NitroStack darwin_thumbs tool
 @Tool({
-  name: 'approve_fix',
+  name: 'darwin_thumbs',
   description: 'Approve a UX issue for PR creation',
 })
 export async function approveFix(input: { issue_id: string }) {
@@ -95,7 +95,7 @@ export async function approveFix(input: { issue_id: string }) {
 **Features:**
 - Shows issues with status `"pending_approval"`
 - Displays code diff (before/after)
-- "Approve" button calls `approve_fix` tool
+- "Approve" button calls `darwin_thumbs` tool
 - "Reject" button updates status to `"rejected"`
 - "Approve & Create PR" triggers Engineer immediately
 
