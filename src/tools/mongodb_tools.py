@@ -116,52 +116,6 @@ class MongoDBWriteInput(BaseModel):
     )
 
 
-def _escape_control_chars_inside_json_strings(s: str) -> str:
-    """
-    Escape control characters (newline, tab, etc.) only inside JSON double-quoted
-    string values. Leaves structural newlines/tabs outside strings unchanged so
-    the JSON remains valid. Used when LLMs output literal newlines in code snippets.
-    """
-    result = []
-    in_string = False
-    escape_next = False
-    i = 0
-    while i < len(s):
-        c = s[i]
-        if not in_string:
-            if c == '"' and not escape_next:
-                in_string = True
-            result.append(c)
-            escape_next = False
-        else:
-            if escape_next:
-                result.append(c)
-                escape_next = False
-            elif c == '\\':
-                escape_next = True
-                result.append(c)
-            elif c == '"':
-                in_string = False
-                result.append(c)
-            elif c == '\n':
-                result.append('\\')
-                result.append('n')
-            elif c == '\r':
-                result.append('\\')
-                result.append('r')
-            elif c == '\t':
-                result.append('\\')
-                result.append('t')
-            elif ord(c) < 32:
-                result.append('\\')
-                result.append('u')
-                result.extend('{:04x}'.format(ord(c)))
-            else:
-                result.append(c)
-        i += 1
-    return ''.join(result)
-
-
 class MongoDBWriteTool(BaseTool):
     """
     Write documents to MongoDB collections.
@@ -204,24 +158,34 @@ class MongoDBWriteTool(BaseTool):
             except json.JSONDecodeError as e:
                 parse_error = str(e)
             
-            # Strategy 2: Escape control chars only inside JSON string values, then parse
-            # (Fixes LLM output with literal newlines/tabs in code snippets.)
+            # Strategy 2: Try to fix common issues
             if doc_dict is None:
                 try:
-                    cleaned = _escape_control_chars_inside_json_strings(document)
-                    doc_dict = json.loads(cleaned)
-                except (json.JSONDecodeError, Exception):
-                    pass
-            
-            # Strategy 3: Try to fix common issues (strip, etc.)
-            if doc_dict is None:
-                try:
+                    # Remove leading/trailing whitespace and newlines
                     cleaned = document.strip()
+                    # Try to fix unescaped newlines in strings
                     doc_dict = json.loads(cleaned)
                 except json.JSONDecodeError:
                     pass
             
-            # Strategy 4: Try to extract JSON from markdown code block
+            # Strategy 3: Escape literal control characters in JSON strings
+            # LLMs often produce JSON with literal newlines/tabs inside string
+            # values (e.g., in code snippets). JSON requires these to be escaped.
+            if doc_dict is None:
+                try:
+                    cleaned = document
+                    cleaned = cleaned.replace('\r\n', '\\n')  # CRLF → \n escape
+                    cleaned = cleaned.replace('\r', '\\n')     # CR → \n escape
+                    cleaned = cleaned.replace('\n', '\\n')     # LF → \n escape
+                    cleaned = cleaned.replace('\t', '\\t')     # TAB → \t escape
+                    # Remove any remaining control characters (0x00-0x1F)
+                    import re as _re
+                    cleaned = _re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', cleaned)
+                    doc_dict = json.loads(cleaned)
+                except (json.JSONDecodeError, Exception):
+                    pass
+            
+            # Strategy 4: Try to extract JSON from markdown code block (renumbered)
             if doc_dict is None:
                 try:
                     import re
