@@ -83,25 +83,21 @@ def create_analyze_issues_task(
            c. Formulate a SIMPLE, SINGLE-CHANGE fix recommendation
         
         3. Create a UX Issue in MongoDB 'ux_issues' collection with:
-           - signal_id: Link to original signal
-           - status: "diagnosed"
-           - priority: Based on severity and impact
-           - title: Clear issue title
-           - description: Full issue description
-           - page: Affected page
-           - root_cause: Technical root cause
-           - user_impact: How users are affected
-           - business_impact: Business consequences
-           - confidence: Your confidence in the diagnosis (0-1)
-           - file_path: The exact file to modify (e.g., "app/product/[id].tsx")
-           - recommended_fix: Object with these EXACT fields:
-             * title: Short fix title
-             * description: What the fix does
-             * file_path: Same as above
-             * line_start: Starting line number
-             * line_end: Ending line number
-             * original_code: EXACT code to find (copy from file, keep formatting!)
-             * suggested_code: The replacement code (SAME scope as original!)
+           - Use the mongodb_write tool with collection="ux_issues" and document=<JSON string>.
+           - Required fields: signal_id, status ("diagnosed"), priority, title, description, page,
+             root_cause, user_impact, business_impact, confidence, file_path, recommended_fix.
+           - recommended_fix must have: title, description, file_path, line_start, line_end,
+             original_code, suggested_code.
+        
+        JSON FORMAT FOR mongodb_write (CRITICAL):
+        =========================================
+        The document must be valid JSON. Inside ANY string value (especially original_code and
+        suggested_code), you MUST use escaped characters only—never literal newlines or tabs:
+        - Use \\n for newline (two chars: backslash + n).
+        - Use \\t for tab (backslash + t).
+        - Use \\" for a double quote inside a string.
+        Example: "original_code": "    } else {\\n      Alert.alert('Invalid Coupon');\\n    }"
+        Literal line breaks inside JSON string values cause parse failure and the issue will not save correctly.
         
         4. Update the original signal's status to "analyzed" and processed=true
         
